@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Code for: A Paragraph-Level Test Collection for Indonesian Ministerial Regulations"
+authors:
+  - family-names: Hartono
+    given-names: Nahrun
+    affiliation: Universitas Negeri Malang
+  - family-names: Prasetya
+    given-names: Didik Dwi
+    affiliation: Universitas Negeri Malang
+  - family-names: Widiyaningtyas
+    given-names: Triyanna
+    affiliation: Universitas Negeri Malang
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Paragraph-Level Test Collection for Indonesian Ministerial Regulations: Measuring the Contribution of Document Structure to Zero-Shot Retrieval"
+  authors:
+    - family-names: Hartono
+      given-names: Nahrun
+    - family-names: Prasetya
+      given-names: Didik Dwi
+    - family-names: Widiyaningtyas
+      given-names: Triyanna
+  journal: "Language Resources and Evaluation"
+  status: submitted

@@ -1,0 +1,27 @@
+# Core (all stages)
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+openpyxl
+matplotlib
+
+# 01 extraction (also needs the tesseract-ocr system program)
+pdfplumber
+pytesseract
+Pillow
+requests
+gdown
+
+# 04 tokenizers; 06 query generation; 07/08/12 embedding and retrieval (GPU)
+torch
+transformers          # jina-embeddings-v3 sessions install transformers==4.46.3 themselves
+sentencepiece
+huggingface_hub
+einops                # jina-embeddings-v3
+accelerate            # 06: device_map="auto"
+bitsandbytes          # 06: Qwen3-14B in 4-bit
+
+# 10 (optional): UMAP projection; falls back to t-SNE if missing
+umap-learn
