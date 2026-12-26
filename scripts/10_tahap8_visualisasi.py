@@ -643,8 +643,11 @@ def interaksi(mk, dk):
     rng = np.random.default_rng(SEED + 1)
     q = dk.set_index("query_id").reindex(W.index)
     # label tertil sebagai array numpy biasa (bukan Categorical) agar rng.shuffle mengacak dengan benar
-    tert = pd.qcut(q["overlap_judul"].rank(method="first"), 3,
-                   labels=["rendah", "sedang", "tinggi"]).astype(str).to_numpy()
+    # tertil dari peringkat bilangan bulat (ikatan dipecah menurut urutan query_id): n//3 terendah = rendah,
+    # sampai 2n//3 = sedang, sisanya = tinggi (154 kueri -> 51/51/52). Ditulis eksplisit karena pd.qcut pada
+    # peringkat 1..n bergantung pada pembulatan floating point (pandas 2.x -> 51/51/52, pandas 3.x -> 52/51/51).
+    rk = q["overlap_judul"].rank(method="first").astype(int).to_numpy(); n_q = len(rk)
+    tert = np.where(rk <= n_q // 3, "rendah", np.where(rk <= 2 * n_q // 3, "sedang", "tinggi")).astype(object)
     topik = q["topic_id"]
     st_topik = q.groupby("topic_id")["strata"].first()
     rows = []
